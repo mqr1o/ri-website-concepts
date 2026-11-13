@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "kk-painting-flooring",
+    "name": "K&K Painting and Flooring",
+    "brand": "K&K",
+    "small": "PAINTING & FLOORING",
+    "icon": "floor",
+    "hero": "floor",
+    "accent": "#a5c48a",
+    "kind": "trade",
+    "town": "Woonsocket",
+    "phone": "(401) 439-8140",
+    "address": null,
+    "services": [
+      "paint_interior",
+      "paint_exterior",
+      "vinyl_install"
+    ],
+    "facts": [
+      [
+        "Painting \u00b7 Flooring",
+        "Services"
+      ],
+      [
+        "Woonsocket",
+        "Rhode Island"
+      ]
+    ],
+    "noun": [
+      "a painting and flooring company",
+      "una empresa de pintura y pisos"
+    ]
+  },
+  {
+    "slug": "realistic-painting",
+    "name": "Realistic Painting",
+    "brand": "REALISTIC",
+    "small": "PAINTING \u00b7 WARWICK",
+    "icon": "paint",
+    "hero": "paint",
+    "accent": "#e05a4f",
+    "kind": "trade",
+    "town": "Warwick",
+    "phone": "(401) 481-2534",
+    "address": null,
+    "services": [
+      "paint_residential",
+      "paint_light_commercial"
+    ],
+    "facts": [
+      [
+        "Painting",
+        "Residential \u00b7 Light commercial"
+      ],
+      [
+        "Warwick",
+        "Rhode Island"
+      ]
+    ],
+    "noun": [
+      "a residential and light commercial painting company",
+      "una empresa de pintura residencial y comercial ligera"
+    ]
+  }
+]

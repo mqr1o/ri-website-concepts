@@ -120,7 +120,7 @@ def page(b):
     mapq = urllib.parse.quote_plus(b['address'] or f'{plain}, {town or ""} RI')
     maps = f'https://www.google.com/maps/search/?api=1&query={mapq}'
     svcs = [SERVICES[k] for k in b['services']]
-    svc_names = ' · '.join(s[0] for s in svcs[:3])
+    svc_names = t(' · '.join(s[0] for s in svcs[:3]), ' · '.join(s[2] for s in svcs[:3]))
     office = b['kind'] == 'office'
     cta = t('Call the office', 'Llame a la oficina') if office else t('Request an estimate', 'Pida un presupuesto')
     cta_short = t('CALL THE OFFICE ↗', 'LLAME A LA OFICINA ↗') if office else t('CALL FOR AN ESTIMATE ↗', 'LLAME PARA UN PRESUPUESTO ↗')
@@ -183,9 +183,19 @@ def hub():
 
 def credits():
     items = ''.join(f'<li><strong>{b["name"]}</strong> — public Google Maps listing and the business’s own Facebook or Nextdoor page</li>' for b in BIZ)
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Concept sources — Aansh Bali</title><link rel="stylesheet" href="./assets/style.css"></head><body><main class="wrap" style="padding:60px 0;max-width:850px"><div class="eyebrow">Concept review information</div><h1 style="font-size:65px;margin:20px 0">Sources.</h1><p>These concepts were prepared independently by Aansh Bali from public information. They contain no photographs from the businesses. Content requires each business’s review and approval before any official launch.</p><ul style="line-height:2.1;margin:30px 0">{items}</ul><p>Phone numbers, towns, services and review counts were recorded November 5, 2026. Likely home addresses are shown as the town only. Hours and services require confirmation. These concepts are excluded from indexing via robots directives, which are not access controls.</p><p style="margin-top:30px"><a href="./" style="text-decoration:underline">← All concepts</a> · <a href="https://aanshbali.com/" style="text-decoration:underline">Aansh’s work ↗</a></p></main></body></html>
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Concept sources — Aansh Bali</title><link rel="stylesheet" href="./assets/style.css"></head><body><main class="wrap" style="padding:60px 0;max-width:850px"><div class="eyebrow">Concept review information</div><h1 style="font-size:65px;margin:20px 0">Sources.</h1><p>These concepts were prepared independently by Aansh Bali from public information. They contain no photographs from the businesses. Content requires each business’s review and approval before any official launch.</p><ul style="line-height:2.1;margin:30px 0">{items}</ul><p>Phone numbers, towns, services and review counts were recorded November 5, 2026; the K&K and Realistic Painting contacts were checked November 13, 2026. Likely home addresses are shown as the town only. Hours and services require confirmation. These concepts are excluded from indexing via robots directives, which are not access controls.</p><p style="margin-top:30px"><a href="./" style="text-decoration:underline">← All concepts</a> · <a href="https://aanshbali.com/" style="text-decoration:underline">Aansh’s work ↗</a></p></main></body></html>
 '''
 
+
+# New contacts verified from their own public business pages on November 13, 2026.
+import json
+SERVICES.update({
+    'vinyl_install': ('Vinyl flooring installation', 'Vinyl flooring installed for your project.', 'Instalación de pisos de vinilo', 'Instalación de pisos de vinilo para su proyecto.'),
+    'paint_residential': ('Residential painting', 'Painting services for homes in the area.', 'Pintura residencial', 'Servicios de pintura para casas de la zona.'),
+    'paint_light_commercial': ('Light commercial painting', 'Painting for local offices and small commercial spaces.', 'Pintura comercial ligera', 'Pintura para oficinas y pequeños espacios comerciales.')
+})
+with open(os.path.join(ROOT, 'new-businesses-2026-11-13.json')) as new_file:
+    BIZ.extend(json.load(new_file))
 
 for b in BIZ:
     os.makedirs(os.path.join(ROOT, b['slug']), exist_ok=True)
